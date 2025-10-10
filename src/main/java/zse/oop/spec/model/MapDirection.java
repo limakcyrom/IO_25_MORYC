@@ -1,4 +1,4 @@
-package zse.oop.model;
+package zse.oop.spec.model;
 
 public enum MapDirection {
     NORTH,

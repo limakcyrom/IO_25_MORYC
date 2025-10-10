@@ -1,4 +1,4 @@
-package zse.oop.model;
+package zse.oop.spec.model;
 
 import java.util.Objects;
 

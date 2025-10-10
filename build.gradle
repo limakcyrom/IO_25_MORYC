@@ -3,14 +3,14 @@ plugins {
     id 'application'
 }
 application {
-    mainClass.set('zse.spec.oop.World')
+    mainClass.set('zse.oop.spec.World')
 }
 group = 'org.example'
 version = '1.0-SNAPSHOT'
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(23))
+        languageVersion.set(JavaLanguageVersion.of(24))
     }
 }
 repositories {

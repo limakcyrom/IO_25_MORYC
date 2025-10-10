@@ -1,4 +1,4 @@
-package zse.spec.oop;
+package zse.oop.spec;
 
 public enum Direction {
     FORWARD, BACKWARD, RIGHT, LEFT;

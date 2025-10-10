@@ -1,6 +1,9 @@
-package zse.oop.model;
+package zse.oop.spec.model;
 
 import org.junit.jupiter.api.Test;
+import zse.oop.spec.model.MapDirection;
+import zse.oop.spec.model.Vector2d;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class MapDirectionTest {

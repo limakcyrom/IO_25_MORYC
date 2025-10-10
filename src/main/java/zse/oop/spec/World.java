@@ -1,4 +1,4 @@
-package zse.spec.oop;
+package zse.oop.spec;
 
 public class World {
     public static void main(String[] args) {
