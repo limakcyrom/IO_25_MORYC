@@ -1,50 +1,40 @@
 package zse.oop.spec.model;
 
 public class Animal {
-    private MapDirection orientation = MapDirection.NORTH;
     private Vector2d position;
+    private MapDirection orientation = MapDirection.NORTH;
 
-    public Animal() {
-        this.position = new Vector2d(2, 2);
-    }
-
-    public Animal(Vector2d position) {
-        this.position = position;
-    }
-
-    public MapDirection getOrientation() {
-        return orientation;
+    public Animal(Vector2d start) {
+        this.position = start;
     }
 
     public Vector2d getPosition() {
         return position;
     }
 
-    public boolean isAt(Vector2d pos) {
-        return this.position.equals(pos);
-    }
-
-    @Override
-    public String toString() {
-        return "Animal{" + "pos=" + position + ", dir=" + orientation + '}';
-    }
-
-    public void move(MoveDirection direction) {
+    public void move(MoveDirection direction, MoveValidator validator) {
         switch (direction) {
             case RIGHT -> orientation = orientation.next();
             case LEFT -> orientation = orientation.previous();
-            case FORWARD -> {
-                Vector2d newPos = position.add(orientation.toUnitVector());
-                if (isWithinMap(newPos)) position = newPos;
-            }
-            case BACKWARD -> {
-                Vector2d newPos = position.subtract(orientation.toUnitVector());
-                if (isWithinMap(newPos)) position = newPos;
+            case FORWARD, BACKWARD -> {
+                Vector2d step = orientation.toUnitVector();
+                if (direction == MoveDirection.BACKWARD)
+                    step = new Vector2d(-step.x, -step.y);
+                Vector2d newPos = position.add(step);
+                if (validator.canMoveTo(newPos)) {
+                    position = newPos;
+                }
             }
         }
     }
 
-    private boolean isWithinMap(Vector2d pos) {
-        return pos.getX() >= 0 && pos.getY() >= 0 && pos.getX() <= 4 && pos.getY() <= 4;
+    @Override
+    public String toString() {
+        return switch (orientation) {
+            case NORTH -> "^";
+            case SOUTH -> "v";
+            case EAST -> ">";
+            case WEST -> "<";
+        };
     }
 }
