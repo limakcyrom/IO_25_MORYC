@@ -1,40 +1,43 @@
 package zse.oop.spec.model;
 
-public class Animal {
-    private Vector2d position;
-    private MapDirection orientation = MapDirection.NORTH;
+public class Animal implements WorldElement {
 
-    public Animal(Vector2d start) {
-        this.position = start;
+    private Vector2d position;
+    private MapDirection direction = MapDirection.NORTH;
+
+    public Animal(Vector2d position) {
+        this.position = position;
     }
 
+    @Override
     public Vector2d getPosition() {
         return position;
     }
 
-    public void move(MoveDirection direction, MoveValidator validator) {
-        switch (direction) {
-            case RIGHT -> orientation = orientation.next();
-            case LEFT -> orientation = orientation.previous();
-            case FORWARD, BACKWARD -> {
-                Vector2d step = orientation.toUnitVector();
-                if (direction == MoveDirection.BACKWARD)
-                    step = new Vector2d(-step.x, -step.y);
-                Vector2d newPos = position.add(step);
-                if (validator.canMoveTo(newPos)) {
-                    position = newPos;
-                }
-            }
+    public void setPosition(Vector2d position) {
+        this.position = position;
+    }
+
+    public MapDirection getDirection() {
+        return direction;
+    }
+
+    public void move(MoveDirection move) {
+        switch (move) {
+            case LEFT -> direction = direction.previous();
+            case RIGHT -> direction = direction.next();
+            case FORWARD -> position = position.add(direction.toUnitVector());
+            case BACKWARD -> position = position.subtract(direction.toUnitVector());
         }
     }
 
     @Override
     public String toString() {
-        return switch (orientation) {
-            case NORTH -> "^";
-            case SOUTH -> "v";
-            case EAST -> ">";
-            case WEST -> "<";
+        return switch (direction) {
+            case NORTH -> "N";
+            case SOUTH -> "S";
+            case EAST -> "E";
+            case WEST -> "W";
         };
     }
 }

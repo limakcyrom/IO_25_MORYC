@@ -32,4 +32,14 @@ public class Vector2d {
     public String toString() {
         return "(" + x + "," + y + ")";
     }
+    public Vector2d subtract(Vector2d other) {
+        return new Vector2d(this.x - other.x, this.y - other.y);
+    }
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
 }
