@@ -22,7 +22,7 @@ public class Animal implements WorldElement {
         return direction;
     }
 
-    public void move(MoveDirection move) {
+    public void move(MoveDirection move, WorldMap map) {
         switch (move) {
             case LEFT -> direction = direction.previous();
             case RIGHT -> direction = direction.next();

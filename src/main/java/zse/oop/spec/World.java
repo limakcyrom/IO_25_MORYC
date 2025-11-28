@@ -18,7 +18,7 @@
             int i = 0;
             Animal[] animals = {a1, a2};
             for (MoveDirection dir : directions) {
-                map.move(animals[i % animals.length], dir);
+                map.move(animals[i % animals.length], dir, map);
                 System.out.println(map.toString());
                 System.out.println();
                 i++;

@@ -6,7 +6,7 @@ public interface WorldMap extends MoveValidator {
 
     boolean place(Animal animal);
 
-    void move(Animal animal, MoveDirection direction);
+    void move(Animal animal, MoveDirection direction, WorldMap map);
 
     boolean isOccupied(Vector2d position);
 

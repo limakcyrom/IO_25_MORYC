@@ -1,6 +1,4 @@
 package zse.oop.spec.model;
-import zse.oop.spec.*;
-import zse.oop.spec.model.Vector2d;
 import zse.oop.spec.model.util.MapVisualizer;
 import java.util.*;
 
@@ -16,9 +14,9 @@ public abstract class AbstractWorldMap implements WorldMap {
     }
 
     @Override
-    public void move(Animal animal, MoveDirection direction) {
+    public void move(Animal animal, MoveDirection direction, WorldMap map) {
         Vector2d oldPos = animal.getPosition();
-        animal.move(direction);
+        animal.move(direction, map);
         Vector2d newPos = animal.getPosition();
 
         if (!canMoveTo(newPos)) {
