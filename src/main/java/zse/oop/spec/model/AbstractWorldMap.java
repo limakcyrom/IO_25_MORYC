@@ -1,15 +1,44 @@
 package zse.oop.spec.model;
+
 import zse.oop.spec.model.util.MapVisualizer;
 import java.util.*;
 
 public abstract class AbstractWorldMap implements WorldMap {
-
     protected final Map<Vector2d, Animal> animals = new HashMap<>();
+    private final List<MapChangeListener> observers = new ArrayList<>();
+    private final MapVisualizer visualizer = new MapVisualizer(this);
+
+    @Override
+    public void addObserver(MapChangeListener listener) {
+        observers.add(listener);
+    }
+
+    @Override
+    public void removeObserver(MapChangeListener listener) {
+        observers.remove(listener);
+    }
+
+    protected void mapChanged(String message) {
+        for (MapChangeListener listener : new ArrayList<>(observers)) {
+            listener.mapChanged(this, message);
+        }
+    }
+
+    public abstract Boundary getCurrentBounds();
+
+    @Override
+    public final String toString() {
+        Boundary bounds = getCurrentBounds();
+        return visualizer.draw(bounds.lowerLeft(), bounds.upperRight());
+    }
 
     @Override
     public boolean place(Animal animal) {
-        if (!canMoveTo(animal.getPosition())) return false;
+        if (!canMoveTo(animal.getPosition())) {
+            throw new PositionAlreadyOccupiedException(animal.getPosition());
+        }
         animals.put(animal.getPosition(), animal);
+        mapChanged("Zwierzę umieszczone na pozycji " + animal.getPosition());
         return true;
     }
 
@@ -19,24 +48,15 @@ public abstract class AbstractWorldMap implements WorldMap {
         animal.move(direction, map);
         Vector2d newPos = animal.getPosition();
 
-        if (!canMoveTo(newPos)) {
-            animal.setPosition(oldPos);
-            return;
+        if (!oldPos.equals(newPos) && canMoveTo(newPos)) {
+            animals.remove(oldPos);
+            animals.put(newPos, animal);
+            mapChanged("Zwierzę przesunięte z " + oldPos + " na " + newPos);
         }
-
-        animals.remove(oldPos);
-        animals.put(newPos, animal);
     }
 
-    @Override
-    public boolean isOccupied(Vector2d position) {
-        return objectAt(position) != null;
-    }
-
-    @Override
-    public WorldElement objectAt(Vector2d position) {
-        return animals.get(position);
-    }
+    @Override public boolean isOccupied(Vector2d position) { return objectAt(position) != null; }
+    @Override public WorldElement objectAt(Vector2d position) { return animals.get(position); }
 
     @Override
     public Collection<WorldElement> getElements() {
@@ -45,29 +65,5 @@ public abstract class AbstractWorldMap implements WorldMap {
         return list;
     }
 
-    protected void addSubclassElements(List<WorldElement> list) {
-    }
-
-    @Override
-    public String toString() {
-        Collection<WorldElement> els = getElements();
-
-        if (els.isEmpty()) {
-            return new MapVisualizer(this).draw(new Vector2d(0, 0), new Vector2d(0, 0));
-        }
-
-        int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE;
-        int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE;
-
-        for (WorldElement e : els) {
-            Vector2d p = e.getPosition();
-            minX = Math.min(minX, p.x);
-            minY = Math.min(minY, p.y);
-            maxX = Math.max(maxX, p.x);
-            maxY = Math.max(maxY, p.y);
-        }
-
-        return new MapVisualizer(this)
-                .draw(new Vector2d(minX, minY), new Vector2d(maxX, maxY));
-    }
+    protected void addSubclassElements(List<WorldElement> list) {}
 }
