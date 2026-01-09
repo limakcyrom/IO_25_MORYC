@@ -15,7 +15,7 @@ public class GrassField extends AbstractWorldMap {
 
     @Override
     public boolean canMoveTo(Vector2d position) {
-        return !animals.containsKey(position); // trawa nie blokuje
+        return !animals.containsKey(position);
     }
 
     @Override

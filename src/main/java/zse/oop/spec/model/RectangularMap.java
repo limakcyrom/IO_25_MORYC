@@ -18,8 +18,6 @@ public class RectangularMap extends AbstractWorldMap {
 
     @Override
     public Boundary getCurrentBounds() {
-        Vector2d lowerLeft = new Vector2d(0, 0);
-        Vector2d upperRight = new Vector2d(width - 1, height - 1);
-        return new Boundary(lowerLeft, upperRight);
+        return new Boundary(new Vector2d(0, 0), new Vector2d(width - 1, height - 1));
     }
 }

@@ -1,14 +1,11 @@
 package zse.oop.spec;
 
-import zse.oop.spec.model.Animal;
-import zse.oop.spec.model.MoveDirection;
-import zse.oop.spec.model.Vector2d;
-import zse.oop.spec.model.WorldMap;
+import zse.oop.spec.model.*;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
-public class Simulation {
+public class Simulation implements Runnable {
     private final List<Animal> animals;
     private final List<MoveDirection> moves;
     private final WorldMap map;
@@ -18,7 +15,12 @@ public class Simulation {
         this.map = map;
         this.animals = new ArrayList<>();
         for (Vector2d pos : positions) {
-            animals.add(new Animal(pos));
+            Animal animal = new Animal(pos);
+            try {
+                map.place(animal);
+            } catch (PositionAlreadyOccupiedException e) {
+            }
+            animals.add(animal);
         }
     }
 
@@ -26,13 +28,8 @@ public class Simulation {
         int i = 0;
         for (MoveDirection move : moves) {
             Animal current = animals.get(i % animals.size());
-            current.move(move,map);
-            System.out.println("Zwierzę " + (i % animals.size()) + ": " + current.getPosition());
+            map.move(current, move, map);
             i++;
         }
-    }
-
-    public List<Animal> getAnimals() {
-        return animals;
     }
 }

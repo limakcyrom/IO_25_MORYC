@@ -7,6 +7,12 @@ public abstract class AbstractWorldMap implements WorldMap {
     protected final Map<Vector2d, Animal> animals = new HashMap<>();
     private final List<MapChangeListener> observers = new ArrayList<>();
     private final MapVisualizer visualizer = new MapVisualizer(this);
+    protected final String id = UUID.randomUUID().toString();
+
+    @Override
+    public String getId() {
+        return id;
+    }
 
     @Override
     public void addObserver(MapChangeListener listener) {
@@ -28,8 +34,8 @@ public abstract class AbstractWorldMap implements WorldMap {
 
     @Override
     public final String toString() {
-        Boundary bounds = getCurrentBounds();
-        return visualizer.draw(bounds.lowerLeft(), bounds.upperRight());
+        Boundary b = getCurrentBounds();
+        return visualizer.draw(b.lowerLeft(), b.upperRight());
     }
 
     @Override

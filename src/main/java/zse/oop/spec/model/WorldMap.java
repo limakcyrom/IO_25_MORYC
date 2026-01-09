@@ -11,4 +11,6 @@ public interface WorldMap extends MoveValidator {
 
     void addObserver(MapChangeListener listener);
     void removeObserver(MapChangeListener listener);
+
+    String getId();
 }
