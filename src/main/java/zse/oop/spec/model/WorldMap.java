@@ -13,4 +13,5 @@ public interface WorldMap extends MoveValidator {
     void removeObserver(MapChangeListener listener);
 
     String getId();
+    Boundary getCurrentBounds();
 }
